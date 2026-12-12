@@ -5,11 +5,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d18">
+<meta name="description" content="KELUZ - Creative technology, software development and futuristic digital experiences.">
 <title>KELUZ | Creative Portfolio</title>
 
 <style>
 :root {
   --bg: #080d18;
+  --panel: #0c1423;
+  --card: #111b2c;
   --gold: #d9ad68;
   --white: #fff;
   --muted: #a6adbb;
@@ -21,9 +24,7 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   background: var(--bg);
@@ -42,13 +43,14 @@ header {
   top: 0;
   left: 0;
   width: 100%;
-  z-index: 20;
+  z-index: 100;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 22px 7%;
-  background: rgba(8,13,24,.75);
+  padding: 20px 7%;
+  background: rgba(8,13,24,.88);
   backdrop-filter: blur(15px);
+  border-bottom: 1px solid #ffffff12;
 }
 
 .logo {
@@ -57,9 +59,7 @@ header {
   letter-spacing: 3px;
 }
 
-.logo span {
-  color: var(--gold);
-}
+.logo span { color: var(--gold); }
 
 nav {
   display: flex;
@@ -72,16 +72,15 @@ nav a {
   transition: .3s;
 }
 
-nav a:hover {
-  color: var(--gold);
-}
+nav a:hover { color: var(--gold); }
 
 .menu {
   display: none;
   background: none;
   color: white;
   border: none;
-  font-size: 26px;
+  font-size: 27px;
+  cursor: pointer;
 }
 
 .hero {
@@ -91,6 +90,7 @@ nav a:hover {
   align-items: center;
   padding: 120px 8%;
   overflow: hidden;
+  background: #080d18;
 }
 
 .video-bg {
@@ -107,18 +107,19 @@ nav a:hover {
   inset: 0;
   background:
     linear-gradient(90deg,
-    rgba(5,9,17,.95),
-    rgba(5,9,17,.55),
-    rgba(5,9,17,.35)),
-    linear-gradient(0deg, var(--bg), transparent 40%);
+      rgba(5,9,17,.94),
+      rgba(5,9,17,.58),
+      rgba(5,9,17,.25)),
+    linear-gradient(0deg, var(--bg), transparent 45%);
   z-index: 1;
+  pointer-events: none;
 }
 
 .hero-content {
   position: relative;
   z-index: 2;
   max-width: 750px;
-  animation: appear 1.3s ease;
+  animation: appear 1.2s ease;
 }
 
 .eyebrow {
@@ -134,7 +135,8 @@ h1 {
   font-weight: 900;
 }
 
-h1 span {
+h1 span,
+.section-title span {
   color: var(--gold);
 }
 
@@ -170,10 +172,6 @@ section:not(.hero) {
   margin-bottom: 20px;
 }
 
-.section-title span {
-  color: var(--gold);
-}
-
 .description {
   color: var(--muted);
   line-height: 1.8;
@@ -181,22 +179,24 @@ section:not(.hero) {
   margin-bottom: 35px;
 }
 
-.about {
-  background: #0c1423;
-  overflow: hidden;
-}
+.about { background: var(--panel); }
 
-.about-video {
+.media-box {
   width: 100%;
-  max-height: 380px;
-  object-fit: cover;
+  overflow: hidden;
   border-radius: 12px;
   border: 1px solid #d9ad6844;
+  background: #101827;
 }
 
-.projects {
-  background: var(--bg);
+.media-box video {
+  display: block;
+  width: 100%;
+  max-height: 430px;
+  object-fit: cover;
 }
+
+.projects { background: var(--bg); }
 
 .project-grid {
   display: grid;
@@ -208,7 +208,7 @@ section:not(.hero) {
   border: 1px solid #ffffff18;
   border-radius: 10px;
   overflow: hidden;
-  background: #111b2c;
+  background: var(--card);
   transition: .4s;
 }
 
@@ -224,13 +224,9 @@ section:not(.hero) {
   background: #172438;
 }
 
-.project-info {
-  padding: 23px;
-}
+.project-info { padding: 23px; }
 
-.project-info h3 {
-  margin-bottom: 10px;
-}
+.project-info h3 { margin-bottom: 10px; }
 
 .project-info p {
   color: var(--muted);
@@ -238,15 +234,7 @@ section:not(.hero) {
   font-size: 14px;
 }
 
-.studio {
-  background: #0c1423;
-}
-
-.studio video {
-  width: 100%;
-  border-radius: 12px;
-  border: 1px solid #d9ad6844;
-}
+.studio { background: var(--panel); }
 
 .skills {
   display: grid;
@@ -255,11 +243,17 @@ section:not(.hero) {
 }
 
 .skill {
-  background: #111b2c;
+  background: var(--card);
   border: 1px solid #ffffff16;
-  padding: 25px;
+  padding: 28px 20px;
   border-radius: 8px;
   text-align: center;
+  transition: .3s;
+}
+
+.skill:hover {
+  border-color: var(--gold);
+  transform: translateY(-5px);
 }
 
 .skill h3 {
@@ -270,12 +264,12 @@ section:not(.hero) {
 .skill p {
   color: var(--muted);
   font-size: 13px;
+  line-height: 1.6;
 }
 
 .contact {
   text-align: center;
-  background:
-    radial-gradient(circle at center,
+  background: radial-gradient(circle at center,
     #27334a 0%, #080d18 70%);
 }
 
@@ -294,13 +288,11 @@ footer {
   font-size: 13px;
 }
 
-footer span {
-  color: var(--gold);
-}
+footer span { color: var(--gold); }
 
 .reveal {
   opacity: 0;
-  transform: translateY(35px);
+  transform: translateY(30px);
   transition: opacity .8s, transform .8s;
 }
 
@@ -321,13 +313,9 @@ footer span {
 }
 
 @media(max-width:700px) {
-  header {
-    padding: 18px 6%;
-  }
+  header { padding: 18px 6%; }
 
-  .menu {
-    display: block;
-  }
+  .menu { display: block; }
 
   nav {
     display: none;
@@ -339,28 +327,21 @@ footer span {
     background: #0b1322;
     flex-direction: column;
     text-align: center;
+    gap: 25px;
   }
 
-  nav.open {
-    display: flex;
-  }
+  nav.open { display: flex; }
 
-  .hero {
-    padding: 110px 7%;
-  }
+  .hero { padding: 110px 7%; }
 
-  section:not(.hero) {
-    padding: 75px 7%;
-  }
+  section:not(.hero) { padding: 75px 7%; }
 
   .project-grid,
   .skills {
     grid-template-columns: 1fr;
   }
 
-  .project-card img {
-    height: 210px;
-  }
+  .project-card img { height: 210px; }
 }
 
 @media(prefers-reduced-motion: reduce) {
@@ -398,12 +379,13 @@ footer span {
 
 <main>
 
+<!-- HERO -->
 <section class="hero" id="home">
 
   <video class="video-bg"
     autoplay muted loop playsinline
-    poster=""
-    preload="metadata">
+    preload="auto"
+    aria-hidden="true">
     <source src="./hero.mp4" type="video/mp4">
   </video>
 
@@ -428,8 +410,10 @@ footer span {
   </div>
 </section>
 
+<!-- ABOUT -->
 <section class="about" id="about">
   <div class="reveal">
+
     <div class="eyebrow">DISCOVER KELUZ</div>
 
     <h2 class="section-title">
@@ -443,15 +427,21 @@ footer span {
       software and creative solutions.
     </p>
 
-    <video class="about-video"
-      autoplay muted loop playsinline preload="metadata">
-      <source src="./about.mp4" type="video/mp4">
-    </video>
+    <div class="media-box">
+      <video autoplay muted loop playsinline controls
+        preload="metadata">
+        <source src="./about.mp4" type="video/mp4">
+        Your browser cannot play this video.
+      </video>
+    </div>
+
   </div>
 </section>
 
+<!-- PROJECTS -->
 <section class="projects" id="projects">
   <div class="reveal">
+
     <div class="eyebrow">OUR WORK</div>
 
     <h2 class="section-title">
@@ -466,8 +456,11 @@ footer span {
     <div class="project-grid">
 
       <article class="project-card">
-        <img src="https://placehold.co/800x500/111b2c/d9ad68?text=Project+01"
-          alt="Project one">
+        <img
+          src="https://placehold.co/800x500/111b2c/d9ad68?text=Project+01"
+          alt="Digital experience project"
+          loading="lazy">
+
         <div class="project-info">
           <h3>Digital Experience</h3>
           <p>Interactive web experience.</p>
@@ -475,8 +468,11 @@ footer span {
       </article>
 
       <article class="project-card">
-        <img src="https://placehold.co/800x500/111b2c/d9ad68?text=Project+02"
-          alt="Project two">
+        <img
+          src="https://placehold.co/800x500/111b2c/d9ad68?text=Project+02"
+          alt="Software development project"
+          loading="lazy">
+
         <div class="project-info">
           <h3>Software Development</h3>
           <p>Creative software solutions.</p>
@@ -487,8 +483,10 @@ footer span {
   </div>
 </section>
 
+<!-- STUDIO -->
 <section class="studio" id="studio">
   <div class="reveal">
+
     <div class="eyebrow">CREATIVE STUDIO</div>
 
     <h2 class="section-title">
@@ -500,15 +498,21 @@ footer span {
       experiments created by KELUZ.
     </p>
 
-    <video autoplay muted loop playsinline controls
-      preload="metadata">
-      <source src="videos/studio.mp4" type="video/mp4">
-    </video>
+    <div class="media-box">
+      <video autoplay muted loop playsinline controls
+        preload="metadata">
+        <source src="./studio.mp4" type="video/mp4">
+        Your browser cannot play this video.
+      </video>
+    </div>
+
   </div>
 </section>
 
+<!-- CAPABILITIES -->
 <section>
   <div class="reveal">
+
     <div class="eyebrow">WHAT WE DO</div>
 
     <h2 class="section-title">
@@ -516,6 +520,7 @@ footer span {
     </h2>
 
     <div class="skills">
+
       <div class="skill">
         <h3>Web Development</h3>
         <p>Modern digital experiences.</p>
@@ -530,12 +535,15 @@ footer span {
         <h3>AI Creativity</h3>
         <p>AI-powered creative production.</p>
       </div>
+
     </div>
   </div>
 </section>
 
+<!-- CONTACT -->
 <section class="contact" id="contact">
   <div class="reveal">
+
     <div class="eyebrow">LET'S CREATE SOMETHING</div>
 
     <h2 class="section-title">
@@ -551,6 +559,7 @@ footer span {
       href="mailto:kelechikanukele033@gmail.com">
       CONTACT KELUZ ↗
     </a>
+
   </div>
 </section>
 
@@ -564,6 +573,7 @@ footer span {
 </footer>
 
 <script>
+// Mobile navigation
 const menuBtn = document.getElementById("menuBtn");
 const nav = document.getElementById("navigation");
 
@@ -581,22 +591,31 @@ document.querySelectorAll("nav a").forEach(link => {
   });
 });
 
+// Automatic year
 document.getElementById("year").textContent =
   new Date().getFullYear();
 
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
+// Scroll reveal
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
 
-document.querySelectorAll(".reveal").forEach(element => {
-  observer.observe(element);
-});
+  document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+  });
+} else {
+  document.querySelectorAll(".reveal").forEach(element => {
+    element.classList.add("visible");
+  });
+}
 </script>
 
 </body>
-</html>
+  </html>
+  
