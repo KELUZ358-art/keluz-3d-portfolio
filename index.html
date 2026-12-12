@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,6 +6,9 @@
 <meta name="theme-color" content="#080d18">
 <meta name="description" content="KELUZ - Creative technology, software development and futuristic digital experiences.">
 <title>KELUZ | Creative Portfolio</title>
+
+<!-- Speeds up the Three.js download -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 
 <style>
 :root {
@@ -357,9 +359,15 @@ footer span { color: var(--gold); }
   }
 }
 </style>
+
+<!-- NEW: 3D hero styles -->
+<link rel="stylesheet" href="./keluz-3d.css">
 </head>
 
 <body>
+
+<!-- NEW: fixed full-page WebGL layer -->
+<canvas class="hero-3d" id="keluz-canvas" aria-hidden="true"></canvas>
 
 <header>
   <a class="logo" href="#home">KELUZ<span>.</span></a>
@@ -389,6 +397,9 @@ footer span { color: var(--gold); }
     <source src="./hero.mp4" type="video/mp4">
   </video>
 
+  <!-- Static fallback (only shown if WebGL fails) -->
+  <div class="hero-fallback" aria-hidden="true"></div>
+
   <div class="overlay"></div>
 
   <div class="hero-content">
@@ -408,6 +419,10 @@ footer span { color: var(--gold); }
 
     <a href="#projects" class="btn">EXPLORE PROJECTS ↗</a>
   </div>
+
+  <!-- NEW: loading / hint / error chip -->
+  <div class="hero-3d-status show" id="keluz-status"
+    role="status" aria-live="polite">Loading 3D…</div>
 </section>
 
 <!-- ABOUT -->
@@ -510,7 +525,7 @@ footer span { color: var(--gold); }
 </section>
 
 <!-- CAPABILITIES -->
-<section>
+<section id="capabilities">
   <div class="reveal">
 
     <div class="eyebrow">WHAT WE DO</div>
@@ -614,7 +629,60 @@ if ("IntersectionObserver" in window) {
     element.classList.add("visible");
   });
 }
+
+// NEW: pause videos that are off-screen (saves battery and GPU on phones)
+if ("IntersectionObserver" in window) {
+  const videoObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      const video = entry.target;
+      if (entry.isIntersecting) {
+        const p = video.play();
+        if (p && p.catch) p.catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+  }, { threshold: 0.05 });
+
+  document.querySelectorAll("video[autoplay]").forEach(video => {
+    videoObserver.observe(video);
+  });
+}
+
+// NEW: 3D tilt on project and skill cards (mouse and touch)
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.querySelectorAll(".project-card, .skill").forEach(card => {
+    card.classList.add("tilt");
+    const MAX = 9; // degrees
+    const move = e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top) / r.height;
+      card.style.setProperty("--ry", ((x - 0.5) * 2 * MAX).toFixed(2) + "deg");
+      card.style.setProperty("--rx", ((0.5 - y) * 2 * MAX).toFixed(2) + "deg");
+      card.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+      card.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+      card.classList.add("is-active");
+    };
+    const reset = () => {
+      card.classList.remove("is-active");
+      card.style.setProperty("--rx", "0deg");
+      card.style.setProperty("--ry", "0deg");
+    };
+    card.addEventListener("pointerenter", move);
+    card.addEventListener("pointermove", move);
+    card.addEventListener("pointerdown", move);
+    card.addEventListener("pointerleave", reset);
+    card.addEventListener("pointercancel", reset);
+    card.addEventListener("pointerup", e => {
+      if (e.pointerType !== "mouse") reset();
+    });
+  });
+}
 </script>
+
+<!-- NEW: 3D scene (ES module, works on GitHub Pages) -->
+<script type="module" src="./keluz-3d.js"></script>
 
 </body>
   </html>
